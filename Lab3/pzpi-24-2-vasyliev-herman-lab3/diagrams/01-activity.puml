@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+start
+:Вибрати зупинку та перевірити роль оператора;
+if (Хибна зупинка?) then (так)
+  :Записати відхилення;
+else (ні)
+  :Перевірити причину й інтервал;
+  if (Є перетин?) then (так)
+    :Відмовити (409);
+    stop
+  else (ні)
+    :Записати підтвердження;
+  endif
+endif
+:При наступному запиті врахувати останнє рішення;
+stop
+@enduml

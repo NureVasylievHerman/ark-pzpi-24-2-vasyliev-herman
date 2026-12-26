@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+actor "Адміністратор" as A0
+actor "Оператор" as A1
+participant "FastAPI" as A2
+database "SQLite" as A3
+actor "Планувальник" as A4
+A0 -> A2 : PUT /settings
+A2 -> A3 : Зберегти поріг
+A3 --> A2 : 150 с
+A2 --> A0 : 200 OK
+A1 -> A2 : Підтвердити № 1
+A2 -> A3 : Звірити інтервали
+A3 --> A2 : Перетину немає
+A2 -> A3 : Додати рішення
+A2 --> A1 : 201 Created
+A4 -> A2 : GET /shifts/1/metrics
+A2 -> A3 : Прочитати події
+A3 --> A2 : Записи зміни
+A2 --> A4 : 200 OK • Показники зміни
+@enduml

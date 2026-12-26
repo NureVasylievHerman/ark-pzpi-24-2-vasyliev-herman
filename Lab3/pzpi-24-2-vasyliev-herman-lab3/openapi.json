@@ -1,0 +1,4488 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Облік операцій комірки",
+    "description": "Локальний API. Час ISO 8601 зі зміщенням. Приклади для demo.py.",
+    "version": "0.3.0"
+  },
+  "paths": {
+    "/me": {
+      "get": {
+        "tags": [
+          "Доступ"
+        ],
+        "summary": "Me",
+        "operationId": "me_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Users",
+        "operationId": "users_users_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserOut"
+                  },
+                  "type": "array",
+                  "title": "Response Users Users Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Add User",
+        "operationId": "add_user_users_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/users/{key}": {
+      "patch": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Change User",
+        "operationId": "change_user_users__key__patch",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings": {
+      "get": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Settings",
+        "operationId": "settings_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Threshold"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Update Settings",
+        "operationId": "update_settings_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Threshold"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Threshold"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/activity": {
+      "get": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Activity",
+        "operationId": "activity_activity_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Activity"
+                  },
+                  "type": "array",
+                  "title": "Response Activity Activity Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/devices/{key}/rotate-key": {
+      "post": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Rotate",
+        "operationId": "rotate_devices__key__rotate_key_post",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Rotate Devices  Key  Rotate Key Post"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/device/heartbeat": {
+      "post": {
+        "tags": [
+          "Пристрій"
+        ],
+        "summary": "Heartbeat",
+        "operationId": "heartbeat_device_heartbeat_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Threshold"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/audit": {
+      "get": {
+        "tags": [
+          "Адміністрування"
+        ],
+        "summary": "Log",
+        "operationId": "log_audit_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actor"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditOut"
+                  },
+                  "title": "Response Log Audit Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops/{key}/decisions": {
+      "post": {
+        "tags": [
+          "Облік"
+        ],
+        "summary": "Classify",
+        "operationId": "classify_stops__key__decisions_post",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionIn"
+              },
+              "examples": {
+                "confirm": {
+                  "value": {
+                    "action": "confirm",
+                    "reason_id": 1
+                  }
+                },
+                "dismiss": {
+                  "value": {
+                    "action": "dismiss"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Облік"
+        ],
+        "summary": "History",
+        "operationId": "history_stops__key__decisions_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DecisionOut"
+                  },
+                  "title": "Response History Stops  Key  Decisions Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shifts/{key}/metrics": {
+      "get": {
+        "tags": [
+          "Облік"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_shifts__key__metrics_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Totals"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/archive": {
+      "get": {
+        "tags": [
+          "Облік"
+        ],
+        "summary": "Archive",
+        "operationId": "archive_archive_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cell_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cell Id"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftOut"
+                  },
+                  "title": "Response Archive Archive Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shifts/{key}/summary": {
+      "get": {
+        "tags": [
+          "Облік"
+        ],
+        "summary": "Summary",
+        "operationId": "summary_shifts__key__summary_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cells": {
+      "get": {
+        "tags": [
+          "Комірки"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_cells_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NamedOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Cells Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Комірки"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_cells_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "C2",
+                    "name": "Комірка 2"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/cells/{key}": {
+      "get": {
+        "tags": [
+          "Комірки"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_cells__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Комірки"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_cells__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "C2",
+                    "name": "Комірка 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Комірки"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_cells__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "tags": [
+          "Замовлення"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_orders_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NamedOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Orders Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Замовлення"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_orders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "O2",
+                    "name": "Вал"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/orders/{key}": {
+      "get": {
+        "tags": [
+          "Замовлення"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_orders__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Замовлення"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_orders__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "O2",
+                    "name": "Вал"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Замовлення"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_orders__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reasons": {
+      "get": {
+        "tags": [
+          "Причини"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_reasons_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NamedOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Reasons Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Причини"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_reasons_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "R2",
+                    "name": "Налагодження"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/reasons/{key}": {
+      "get": {
+        "tags": [
+          "Причини"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_reasons__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Причини"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_reasons__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Named"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "R2",
+                    "name": "Налагодження"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamedOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Причини"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_reasons__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/standards": {
+      "get": {
+        "tags": [
+          "Нормативи"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_standards_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StandardOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Standards Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Нормативи"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_standards_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandardIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "T2",
+                    "seconds": 90
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/standards/{key}": {
+      "get": {
+        "tags": [
+          "Нормативи"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_standards__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Нормативи"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_standards__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandardIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "T2",
+                    "seconds": 90
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Нормативи"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_standards__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "tags": [
+          "Пристрої"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_devices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Devices Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Пристрої"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_devices_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "D2",
+                    "cell_id": 1
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/devices/{key}": {
+      "get": {
+        "tags": [
+          "Пристрої"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_devices__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Пристрої"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_devices__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "code": "D2",
+                    "cell_id": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Пристрої"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_devices__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shifts": {
+      "get": {
+        "tags": [
+          "Зміни"
+        ],
+        "summary": "Список записів",
+        "operationId": "all_rows_shifts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftOut"
+                  },
+                  "type": "array",
+                  "title": "Response All Rows Shifts Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Зміни"
+        ],
+        "summary": "Створити запис",
+        "operationId": "create_shifts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "cell_id": 1,
+                    "order_id": 1,
+                    "standard_id": 1,
+                    "target": 240,
+                    "starts_at": "2099-01-01T08:00:00Z",
+                    "ends_at": "2099-01-01T16:00:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ]
+      }
+    },
+    "/shifts/{key}": {
+      "get": {
+        "tags": [
+          "Зміни"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_shifts__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Зміни"
+        ],
+        "summary": "Замінити невикористаний запис або майбутній план",
+        "operationId": "replace_shifts__key__put",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "cell_id": 1,
+                    "order_id": 1,
+                    "standard_id": 1,
+                    "target": 240,
+                    "starts_at": "2099-01-01T08:00:00Z",
+                    "ends_at": "2099-01-01T16:00:00Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Зміни"
+        ],
+        "summary": "Видалити невикористаний запис або майбутній план",
+        "operationId": "delete_shifts__key__delete",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/passages": {
+      "get": {
+        "tags": [
+          "Проходи"
+        ],
+        "summary": "Журнал подій",
+        "operationId": "events_passages_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shift_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Ключ зміни",
+              "title": "Shift Id"
+            },
+            "description": "Ключ зміни"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PassageOut"
+                  },
+                  "title": "Response Events Passages Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Проходи"
+        ],
+        "summary": "Зареєструвати прохід за часом спостереження",
+        "operationId": "passage_passages_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PassageIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "device_id": 1,
+                    "event_id": "p-03",
+                    "observed_at": "2025-01-02T09:00:00Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassageOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Точний повтор",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/passages/{key}": {
+      "get": {
+        "tags": [
+          "Проходи"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_passages__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassageOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops": {
+      "get": {
+        "tags": [
+          "Зупинки"
+        ],
+        "summary": "Журнал подій",
+        "operationId": "events_stops_get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shift_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Ключ зміни",
+              "title": "Shift Id"
+            },
+            "description": "Ключ зміни"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StopOut"
+                  },
+                  "title": "Response Events Stops Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис відсутній"
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Зупинки"
+        ],
+        "summary": "Записати закритий інтервал без підтвердження причини",
+        "operationId": "stop_stops_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopIn"
+              },
+              "examples": {
+                "demo": {
+                  "value": {
+                    "shift_id": 1,
+                    "starts_at": "2025-01-02T11:00:00Z",
+                    "ends_at": "2025-01-02T11:05:00Z",
+                    "reason_id": 1,
+                    "vibration": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних або захищена історія",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops/{key}": {
+      "get": {
+        "tags": [
+          "Зупинки"
+        ],
+        "summary": "Знайти запис за ключем",
+        "operationId": "read_stops__key__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "exclusiveMinimum": 0,
+              "description": "Ключ запису",
+              "title": "Key"
+            },
+            "description": "Ключ запису"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Необхідна автентифікація"
+          },
+          "403": {
+            "description": "Недостатні права"
+          },
+          "404": {
+            "description": "Запис або пов’язаний об’єкт відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфлікт даних"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Activity": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "cell_id": {
+            "type": "integer",
+            "title": "Cell Id"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "cell_id",
+          "last_seen"
+        ],
+        "title": "Activity"
+      },
+      "AuditOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "occurred_at",
+          "actor",
+          "action",
+          "status",
+          "target_id"
+        ],
+        "title": "AuditOut"
+      },
+      "DecisionIn": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "dismiss"
+            ],
+            "title": "Action"
+          },
+          "reason_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "DecisionIn"
+      },
+      "DecisionOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "dismiss"
+            ],
+            "title": "Action"
+          },
+          "reason_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Id"
+          },
+          "stop_id": {
+            "type": "integer",
+            "title": "Stop Id"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Decided At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "action",
+          "stop_id",
+          "user_id",
+          "decided_at"
+        ],
+        "title": "DecisionOut"
+      },
+      "DeviceIn": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "cell_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Cell Id",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "cell_id"
+        ],
+        "title": "DeviceIn"
+      },
+      "DeviceOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "cell_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Cell Id",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "cell_id"
+        ],
+        "title": "DeviceOut"
+      },
+      "Error": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Error"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Named": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "examples": [
+              "Лінія 1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "Named"
+      },
+      "NamedOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "examples": [
+              "Лінія 1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "title": "NamedOut"
+      },
+      "PassageIn": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Device Id"
+          },
+          "event_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Event Id",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device_id",
+          "event_id",
+          "observed_at"
+        ],
+        "title": "PassageIn"
+      },
+      "PassageOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "device_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Device Id"
+          },
+          "event_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Event Id",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "shift_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shift Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "device_id",
+          "event_id",
+          "observed_at",
+          "shift_id"
+        ],
+        "title": "PassageOut"
+      },
+      "ReasonTotal": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "stop_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Stop Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "seconds",
+          "stop_ids"
+        ],
+        "title": "ReasonTotal"
+      },
+      "ShiftIn": {
+        "properties": {
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "cell_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Cell Id"
+          },
+          "order_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Order Id"
+          },
+          "standard_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Standard Id"
+          },
+          "target": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Target"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "starts_at",
+          "ends_at",
+          "cell_id",
+          "order_id",
+          "standard_id",
+          "target"
+        ],
+        "title": "ShiftIn"
+      },
+      "ShiftOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "cell_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Cell Id"
+          },
+          "order_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Order Id"
+          },
+          "standard_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Standard Id"
+          },
+          "target": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Target"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "starts_at",
+          "ends_at",
+          "cell_id",
+          "order_id",
+          "standard_id",
+          "target",
+          "warning"
+        ],
+        "title": "ShiftOut"
+      },
+      "StandardIn": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "seconds": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Seconds",
+            "examples": [
+              120
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "seconds"
+        ],
+        "title": "StandardIn"
+      },
+      "StandardOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "examples": [
+              "C-01"
+            ]
+          },
+          "seconds": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Seconds",
+            "examples": [
+              120
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "seconds"
+        ],
+        "title": "StandardOut"
+      },
+      "StopIn": {
+        "properties": {
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "shift_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Shift Id"
+          },
+          "reason_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Id",
+            "description": "Запропонована причина"
+          },
+          "vibration": {
+            "type": "boolean",
+            "title": "Vibration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "starts_at",
+          "ends_at",
+          "shift_id",
+          "vibration"
+        ],
+        "title": "StopIn"
+      },
+      "StopOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "shift_id": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "exclusiveMinimum": 0.0,
+            "title": "Shift Id"
+          },
+          "reason_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Id",
+            "description": "Запропонована причина"
+          },
+          "vibration": {
+            "type": "boolean",
+            "title": "Vibration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "starts_at",
+          "ends_at",
+          "shift_id",
+          "vibration"
+        ],
+        "title": "StopOut"
+      },
+      "Summary": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "local",
+              "llm",
+              "none"
+            ],
+            "title": "Source"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonTotal"
+            },
+            "type": "array",
+            "title": "Groups"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "text",
+          "groups"
+        ],
+        "title": "Summary"
+      },
+      "Threshold": {
+        "properties": {
+          "stop_threshold_seconds": {
+            "type": "integer",
+            "maximum": 86400.0,
+            "minimum": 1.0,
+            "title": "Stop Threshold Seconds",
+            "examples": [
+              180
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "stop_threshold_seconds"
+        ],
+        "title": "Threshold"
+      },
+      "Totals": {
+        "properties": {
+          "shift_id": {
+            "type": "integer",
+            "title": "Shift Id"
+          },
+          "target": {
+            "type": "integer",
+            "title": "Target"
+          },
+          "actual": {
+            "type": "integer",
+            "title": "Actual"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent"
+          },
+          "remaining": {
+            "type": "integer",
+            "title": "Remaining"
+          },
+          "pending_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Pending Ids"
+          },
+          "dismissed_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Dismissed Ids"
+          },
+          "downtime_seconds": {
+            "type": "number",
+            "title": "Downtime Seconds"
+          },
+          "by_reason": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonTotal"
+            },
+            "type": "array",
+            "title": "By Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "shift_id",
+          "target",
+          "actual",
+          "percent",
+          "remaining",
+          "pending_ids",
+          "dismissed_ids",
+          "downtime_seconds",
+          "by_reason"
+        ],
+        "title": "Totals"
+      },
+      "UserChange": {
+        "properties": {
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Administrator",
+                  "Planner",
+                  "Operator"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 12,
+                "format": "password",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UserChange"
+      },
+      "UserIn": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,48}$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Administrator",
+              "Planner",
+              "Operator"
+            ],
+            "title": "Role"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "role"
+        ],
+        "title": "UserIn"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Administrator",
+              "Planner",
+              "Operator"
+            ],
+            "title": "Role"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "active"
+        ],
+        "title": "UserOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBasic": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Device-Key"
+      }
+    }
+  }
+}
