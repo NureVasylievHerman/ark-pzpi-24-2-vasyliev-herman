@@ -1,0 +1,275 @@
+Vision and Scope Document
+
+for
+
+Software System for Tracking Completed Operations of a Robotic Manufacturing Cell
+
+Version 1.0 (Draft)
+
+Prepared by Herman Vasyliev
+
+Group ПЗПІ-24-2
+
+Kharkiv National University of Radio Electronics (NURE)
+
+Laboratory Work No. 1
+
+Software Code Analysis and Refactoring
+
+22 December 2026
+
+Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and distribute this document.
+
+Table of Contents
+
+Table of Contents	ii
+
+Revision History	ii
+
+1. Business Requirements	1
+
+1.1. Background	1
+
+1.2. Business Opportunity	1
+
+1.3. Business Objectives and Success Criteria	2
+
+1.4. Customer or Market Needs	2
+
+1.5. Business Risks	2
+
+2. Vision of the Solution	3
+
+2.1. Vision Statement	3
+
+2.2. Major Features	3
+
+2.3. Assumptions and Dependencies	3
+
+3. Scope and Limitations	4
+
+3.1. Scope of Initial Release	4
+
+3.2. Scope of Subsequent Releases	5
+
+3.3. Limitations and Exclusions	5
+
+4. Business Context	6
+
+4.1. Stakeholder Profiles	6
+
+4.2. Project Priorities	6
+
+4.3. Operating Environment	7
+
+Revision History
+
+Name | Date | Reason For Changes | Version
+
+Herman Vasyliev | 22 December 2026 | Initial product scope for one cell | 1.0
+
+1. Business Requirements
+
+At the end of a shift, the planner needs to know how many operations the cell completed against the target and which interruptions the operator confirmed. The system will keep the plan, part counts and downtime records together so the planner can check the figures against individual events.
+
+1.1. Background
+
+A final tally shows whether the cell met its target. It gives little indication of when production slowed or stopped. If the operator records interruptions separately, the planner has to match those notes to the production record by hand.
+
+An optical sensor at the cell exit can provide a timestamp for each part. Two errors can inflate the count. A single part may interrupt the beam several times, and the device may resend a message if it misses the server’s acknowledgement. The system must handle both cases.
+
+A gap in incoming data also needs interpretation. The cell may still be running while the network is down. The device must record interruptions locally, and the operator must confirm their causes before they appear in the shift summary.
+
+1.2. Business Opportunity
+
+For a small production cell, the main requirement is to compare output with one shift plan and trace any reported downtime to the operator’s account of the stop. Three existing products illustrate different aspects of this workflow.
+
+Relling. Y Combinator describes Relling as a manufacturing robotics company [1]. Relling supplies turnkey workcells configured for specific parts, with vision and inspection capabilities [2]. Its workcells provide the reference setting for this project. A site with an existing cell can measure output at the exit without changing the robot’s control system.
+
+MachineMetrics. The ShopPulse dashboard compares part counts with production goals and lets operators classify downtime [3]. It also supports production runs and rejected parts. For a cell handling one order per shift, the proposed system keeps the count and downtime workflow simple. It requires no separate records for quality inspection or rejected parts.
+
+Vorne XL. Vorne shows target and actual output alongside efficiency and downtime on a scoreboard. A production timeline provides context for recorded losses [4]. The proposed dashboard uses the same comparison of target and output. When a total is disputed, the planner can inspect the individual passages and stop records in the shift archive.
+
+The proposed system focuses on the handoff between the operator and the planner. An operator can record a reason at the cell while offline. After synchronization, the operator can match the report to a specific interruption before the planner reviews the shift.
+
+[1] Y Combinator. Relling. https://www.ycombinator.com/companies/relling
+
+[2] Relling. Deploy intelligent robots. https://relling.co/ redirects to https://rellingsystems.com/
+
+[3] MachineMetrics. Operator Dashboard (OpDash) Guide.
+
+https://docs.machinemetrics.com/docs/product-guides/shop-floor/operator-dashboard-guide/
+
+[4] Vorne. How to Reduce Manufacturing Costs.
+
+https://www.vorne.com/solutions/use-cases/reduce-manufacturing-costs/
+
+1.3. Business Objectives and Success Criteria
+
+The planner should be able to verify a shift without maintaining a separate spreadsheet. The following criteria define how to assess the accuracy of the record and the reliability of the reporting process.
+
+C1. Counting accuracy. For a known sequence of parts, the archived count must match an independent tally. Replaying the same messages or adding a sensor pulse within the filter interval must leave the count unchanged.
+
+C2. Shift totals. The actual count, shortfall and confirmed downtime must match the values calculated from the event history. A passage at the exact end of a shift must be excluded from that shift.
+
+C3. Evidence for reported causes. Every reason in a summary must link to a confirmed stop in the selected shift. If no reason has been confirmed, the system must state that there is insufficient evidence to explain the shortfall.
+
+C4. Synchronization and access. Submitting the same offline report twice must create only one record. If an operator tries to change an account role, the server must deny the request and leave the role unchanged.
+
+1.4. Customer or Market Needs
+
+N1. The planner needs to assign an order, a target and a standard cycle time to a cell for a specific shift and identify the plan associated with each passage.
+
+N2. The operator needs to see progress and unresolved stops in a browser. Under normal network conditions, the dashboard should show a passage within five seconds of acceptance by the server.
+
+N3. The operator needs to identify the cell and record a stop reason on an Android phone, with an optional photo, even when Wi-Fi is unavailable.
+
+N4. The planner needs to check archived totals and distinguish confirmed stops from pending reports and gaps in data collection.
+
+N5. The administrator needs to manage access, review changes and restore the device connection without editing firmware.
+
+1.5. Business Risks
+
+Sensor errors (high). False triggers or missed parts affect every shift total. Compare a short run with a manual tally and adjust the filter before relying on the count.
+
+Network outages (high). Missing messages can suggest a production stop. Keep unsent events on the device, show the last contact time and flag incomplete records.
+
+Unsupported explanations (high). An incorrect reason can misdirect the shift review. Limit the language model to confirmed events and check its output against those records.
+
+Integration delays (moderate). The selected hardware, network and model service may be incompatible. Check connectivity, camera access and Bluetooth support before integrating the clients.
+
+2. Vision of the Solution
+
+The operator and planner share one shift record, from the first part counted to the final review.
+
+2.1. Vision Statement
+
+Operators can track progress as parts leave the cell. If the shift falls short, planners can trace each reported reason to a confirmed interruption and check its duration. Any shortfall that the records cannot explain remains open.
+
+2.2. Major Features
+
+The references N1–N5 link each feature to the needs in Section 1.4.
+
+F1. Plan the shift (N1). The planner selects the cell and order, sets the shift times and target, and assigns the standard cycle time. The server rejects overlapping plans for the same cell and locks the target when the shift starts.
+
+F2. Connect the device (N5). The administrator sets the network and API address, restarts the ESP32 and checks its status. The operator scans the cell’s QR code and checks the device identifier over Bluetooth Low Energy (BLE).
+
+F3. Count completed operations (N2). The ESP32 filters optical signals and sends validated passages over Wi-Fi. The server assigns each passage to a shift and counts it once. The dashboard shows actual output and the quantity remaining.
+
+F4. Record an interruption (N2, N3). A prolonged gap between parts triggers a local stop record. The device logs vibration activity. A button can suggest a preset reason. The operator can save a reason and a photo offline and upload them later.
+
+F5. Classify downtime (N3, N4). In the browser, the operator matches a report to an interval, confirms a reason or dismisses a false stop. Unresolved stops remain visible. Changing a reason requires fresh confirmation.
+
+F6. Review the shift (N4). The planner checks totals in the archive. If output fell short, the planner can request a brief summary of confirmed reasons and open the records behind each entry.
+
+F7. Manage access and settings (N5). The administrator manages accounts, assigns roles, adjusts settings for the next shift and reviews the event log. The server checks permissions on every request.
+
+2.3. Assumptions and Dependencies
+
+The cell must have a single exit where each completed operation produces one detectable passage. Parts must clear the beam between cycles and pass the sensor only once. The device clock must be synchronized before counting starts.
+
+The system requires a compatible ESP32, an optical sensor, a vibration sensor, a button, an Android phone and a local network. Sensor placement and timing thresholds depend on the cell. The summary requires access to a language model service. Counting and shift review remain available if that service is offline.
+
+3. Scope and Limitations
+
+The first release covers the server and the ESP32. The next release adds the web and Android clients. Both clients are part of the planned system.
+
+3.1. Scope of Initial Release
+
+Planning and storage (F1). The server stores orders, cells, standard cycle times and shift plans. Each plan links one order to one cell and retains the cycle time used for that shift. The target must be a positive integer. Shift duration and cycle time must be positive. The planner receives a warning if the target requires more time than the shift allows at the standard rate.
+
+Device setup (F2). A local serial menu lets the administrator set the Wi-Fi credentials, Web API address, cell identifier and timing thresholds. The device can save settings, restart or restore defaults. A configurable delay between connection attempts limits radio use during an outage while sensing continues.
+
+Passage detection (F3). Custom C++ firmware counts a stable interruption of the optical beam. Before counting again, it waits for the beam to clear and the minimum interval to elapse. Each HTTPS message includes the device ID, event ID and observation time. The device reuses these IDs when retrying a message.
+
+Shift assignment (F3). The server stores each device ID and event ID pair once. It uses the observation time to assign passages from the start of the shift up to, but excluding, its end. Unmatched events stay in the log. Late events update the relevant shift totals and invalidate any earlier summary.
+
+Stop records (F4, F5). After the first passage, the device opens a possible stop when the time since the last part exceeds the configured threshold. The interval starts at that threshold and ends at the next passage or shift end. The device logs vibration activity and any button selection. Only closed intervals with a reason can be confirmed. Confirmed intervals for the same cell cannot overlap.
+
+Shift totals (F6). For a target of P operations and an actual count of A, attainment is 100 × A / P percent. The shortfall is max(P − A, 0). Attainment can exceed 100 percent. The server totals confirmed downtime by reason and lists pending stops separately. The archive groups plans, passages, stops and totals by cell and date.
+
+Summary of missed targets (F6). The server sends the large language model (LLM) only confirmed stop IDs, reason codes and durations for the shift. The model selects and orders groups of related stops. The server verifies each group and builds the summary from stored reasons, durations and event references. If the model is unavailable or returns invalid data, the planner can still review the recorded totals. With no confirmed reasons, the server skips the request.
+
+Administration (F7). The administrator can create or disable accounts, assign roles, edit reason codes and set the default stop threshold. The read-only event log supports filtering by date, user and action to review changes and failed submissions.
+
+3.2. Scope of Subsequent Releases
+
+The next release provides a separate web client for planning and shift review and an Android app for reporting stops at the cell. Both use the same authenticated Web API. Only the server accesses the database.
+
+Web client (F1, F3, F5, F6). The planner creates a shift plan in the browser. During production, the dashboard shows the target, actual count, percentage complete, quantity remaining and last device contact. If a refresh fails, the dashboard keeps the last values and marks them as out of date.
+
+The operator opens a pending stop and compares the cell and time with the submitted reports. After reviewing any attached photo, the operator selects and confirms a reason or dismisses the stop. The server records who confirmed the reason and when. Dismissed stops stay in the history.
+
+The planner can open an archived shift, check its totals against individual events and review the confirmed reasons for a shortfall.
+
+Android app (F2, F4). Scanning the QR code selects the cell. The operator chooses a reason from a locally stored list and can attach one photo of the problem. The app saves the time, cell, reason and photo on the phone under a unique report ID.
+
+When the connection returns, the operator starts synchronization. The app keeps the report until the server acknowledges it and uses the same ID for retries. A report remains pending until the operator links it to a stop and confirms the reason in the browser. Uploading a report alone has no effect on downtime totals.
+
+The BLE test reads the nearby device ID and checks it against the selected cell. If the IDs differ, the app asks the operator to check the cell selection. Reports travel directly to the server over HTTPS.
+
+Optional future work. CSV export and a chart comparing successive shifts are possible extensions outside the planned releases.
+
+3.3. Limitations and Exclusions
+
+The system monitors one active cell at a time. It counts passages without assessing part quality. A part that passes the sensor twice after the filter resets can count as two operations.
+
+The stop rule cannot detect a delay before the first passage. Short gaps may reduce output without triggering a stop. A confirmed interruption establishes its duration and reported reason. It does not establish how many operations were lost.
+
+The scope excludes motion control, emergency stopping, predictive maintenance, automatic fault diagnosis, scheduling across cells and enterprise integration. BLE access is read-only. The model cannot change records or classify stops.
+
+4. Business Context
+
+The operator records what happened at the cell. The planner compares output with the shift plan and reviews the reasons for any shortfall. The administrator maintains the accounts and settings that support both tasks.
+
+4.1. Stakeholder Profiles
+
+Table 4.1 summarizes the needs of each role and the practical constraints on its work. The preferences reflect the expected workflow.
+
+Table 4.1 – Stakeholder profiles
+
+Stakeholder | Major Value | Attitudes | Major Interests | Constraints
+
+Operator | Automatic part counts | Prefers quick entry | Current output and quick stop entry | Limited time during stops
+
+Planner | Consistent shift totals | Wants to verify totals | Shift targets and confirmed downtime | One order per shift
+
+Administrator | Simple device recovery | Prefers local controls | Accounts, logs and device status | Local access for setup
+
+The operator confirms stop reasons. The planner can inspect the underlying events without changing the operator’s account of the interruption. Administrative access is reserved for account management, configuration and log review.
+
+4.2. Project Priorities
+
+Table 4.2 identifies the priorities for delivery and the decisions that can change as equipment and network constraints become clear.
+
+Table 4.2 – Project priorities
+
+Dimension | Driver | Constraint | Degree of Freedom
+
+Schedule | Deliver the server and device first | Both clients depend on the API | Order of web and mobile integration
+
+Features | Compare output with the shift plan | One active cell and one order per shift | Dashboard layout and reason labels
+
+Quality | Keep totals accurate and verifiable | No duplicate counts or unconfirmed causes | Sensor timing and refresh intervals
+
+Staff | Keep setup and reporting simple | Operators have limited time during stops | Choice of preset reason and reason labels
+
+Cost | Use a local server and standard tools | Hardware and model access must be verified | Choice of compatible sensors and model service
+
+Accurate counts and traceable reasons take priority over display preferences. Changes to sensor timing or refresh intervals must preserve the acceptance criteria in Section 1.3.
+
+4.3. Operating Environment
+
+Deployment. A local computer at one production site hosts the Python server and SQLite database. The web client, Android app and ESP32 use the same REST API over HTTPS. The server stores timestamps in UTC and displays them in the site’s local time zone.
+
+Server and storage. FastAPI provides JSON endpoints and an OpenAPI specification. SQLAlchemy maps application records to SQLite tables. Foreign keys, unique event identifiers and transactions protect the shift history. The expected number of concurrent writes for one cell is small enough to use a local database file.
+
+API operations. Clients use GET to read plans and results, POST to create records and submit events, PUT to update permitted fields and DELETE to remove unused drafts. Historical records remain available. Photos are uploaded separately and linked by report ID. Only the server contacts the LLM service.
+
+Client software. The web client uses HTML, CSS and JavaScript. The Android app, developed in Kotlin with Android Studio, handles QR scanning, local storage, camera access and BLE communication. The ESP32 firmware uses C++ and PlatformIO in Visual Studio Code. The optical sensor drives the counter. Vibration provides a separate indication of activity.
+
+Development and verification. Git tracks revisions. PlantUML supports use cases, data models, database structure, activities and component interactions. The database design will be checked against third normal form. Pytest will cover persistence, shift boundaries, duplicate messages, calculations, permissions and summary validation. Sensor timing and phone connectivity require checks on the selected hardware.
+
+Availability and performance. The system must be available during scheduled shifts. Under normal local load, shift queries should take at most two seconds. The dashboard polls every three seconds. During brief outages, the device queues unsent events. If the queue overflows or a restart causes data loss, the affected period must be marked incomplete.
+
+Access and privacy. The server checks user roles and accepts device messages only for the assigned cell. Clients verify the server certificate. The server stores password hashes and keeps credentials out of logs. Photos should show only the equipment. Only authorized users may view them. The server excludes photos and user identities from model requests.
