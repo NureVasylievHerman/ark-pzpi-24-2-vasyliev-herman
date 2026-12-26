@@ -1,0 +1,42 @@
+"""Create a small historical fixture only in a completely empty database."""
+from datetime import UTC, datetime
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app import models as m
+from app.crud import begin_write
+from app.database import DEFAULT_DB, connect
+
+
+def seed(path=DEFAULT_DB):
+    engine = connect(path)
+    m.Base.metadata.create_all(engine)
+
+    def at(hour, minute=0):
+        return datetime(2025, 1, 2, hour, minute, tzinfo=UTC)
+
+    with Session(engine) as db:
+        begin_write(db)
+        if any(db.scalar(select(table.c.id).limit(1)) for table in m.Base.metadata.sorted_tables):
+            return False
+        db.add_all([m.Cell(id=1, code="C1", name="Комірка 1"),
+                    m.Order(id=1, code="O1", name="Втулка"),
+                    m.Reason(id=1, code="R1", name="Очікування матеріалу"),
+                    m.Standard(id=1, code="T1", seconds=120)])
+        db.flush()
+        db.add_all([m.Device(id=1, code="D1", cell_id=1),
+                    m.Shift(id=1, cell_id=1, order_id=1, standard_id=1,
+                            starts_at=at(8), ends_at=at(16), target=240)])
+        db.flush()
+        db.add_all([m.Passage(device_id=1, event_id="p-01", observed_at=at(10), shift_id=1),
+                    m.Passage(device_id=1, event_id="p-02", observed_at=at(10, 15), shift_id=1),
+                    m.Stop(shift_id=1, starts_at=at(10, 3), ends_at=at(10, 15),
+                           reason_id=1, vibration=False)])
+        db.commit()
+    engine.dispose()
+    return True
+
+
+if __name__ == "__main__":
+    print("Дані додано" if seed() else "База не порожня. Дані збережено без змін.")

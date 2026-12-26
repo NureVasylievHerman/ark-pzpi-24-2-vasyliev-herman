@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+left to right direction
+actor "Планувальник" as A0
+actor "Оператор" as A1
+actor "ESP32" as A2
+actor "Адміністратор" as A3
+rectangle "Сервер обліку операцій" {
+usecase "Вести замовлення, комірки й нормативи" as U0
+usecase "Створити або змінити план зміни" as U1
+usecase "Переглянути план і журнал подій" as U2
+usecase "Переглянути довідник причин" as U3
+usecase "Передати подію проходу деталі" as U4
+usecase "Передати закритий інтервал зупинки" as U5
+usecase "Зареєструвати пристрій" as U6
+usecase "Вести довідник причин" as U7
+}
+A0 -- U0
+A0 -- U1
+A0 -- U2
+A1 -- U2
+A1 -- U3
+A2 -- U4
+A2 -- U5
+A3 -- U6
+A3 -- U7
+@enduml

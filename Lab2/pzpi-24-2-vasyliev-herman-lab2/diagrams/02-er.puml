@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+entity "Пристрій" as E0 {
+  Код пристрою
+}
+entity "Комірка" as E1 {
+  Код, назва
+}
+entity "Замовлення" as E2 {
+  Код, назва
+}
+entity "Прохід" as E3 {
+  Код події, час
+}
+entity "План зміни" as E4 {
+  Початок, кінець, ціль
+}
+entity "Норматив" as E5 {
+  Код, час циклу
+}
+entity "Зупинка" as E6 {
+  Початок, кінець, вібрація
+}
+entity "Причина" as E7 {
+  Код, назва
+}
+E0 "0..*" -- "1" E1
+E3 "0..*" -- "1" E0
+E3 "0..*" -- "0..1" E4
+E4 "0..*" -- "1" E1
+E4 "0..*" -- "1" E2
+E4 "0..*" -- "1" E5
+E6 "0..*" -- "1" E4
+E6 "0..*" -- "0..1" E7
+@enduml
