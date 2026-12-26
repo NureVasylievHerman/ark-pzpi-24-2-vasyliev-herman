@@ -1,0 +1,16 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+rectangle "Симулятор C++\nСигнали та черга подій" as sim
+rectangle "Python · HTTPX\nПеревірка сертифіката" as bridge
+rectangle "Swagger UI\nЗапити за ролями" as ui
+rectangle "Адміністратор, оператор,\nпланувальник" as people
+rectangle "Uvicorn · FastAPI · SQLAlchemy\nПлани, події, рішення та показники" as api
+database "SQLite · cell.sqlite3" as db
+sim --> bridge : JSON
+people --> ui
+bridge --> api : HTTPS
+ui --> api : HTTPS
+api --> db : SQL
+@enduml

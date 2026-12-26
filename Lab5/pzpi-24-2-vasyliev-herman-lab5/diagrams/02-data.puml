@@ -1,0 +1,99 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+hide circle
+skinparam linetype ortho
+entity cells {
+  PK  id
+  code
+  name
+}
+entity orders {
+  PK  id
+  code
+  name
+}
+entity standards {
+  PK  id
+  code
+  seconds
+}
+entity devices {
+  PK  id
+  code
+  token_hash ?
+  last_seen ?
+  FK  cell_id
+}
+entity shifts {
+  PK  id
+  FK  cell_id
+  FK  order_id
+  FK  standard_id
+  starts_at
+  ends_at
+  target
+}
+entity passages {
+  PK  id
+  FK  device_id
+  event_id
+  observed_at
+  FK  shift_id ?
+}
+entity stops {
+  PK  id
+  FK  shift_id
+  starts_at
+  ends_at
+  FK  reason_id ?
+  vibration
+  FK  device_id ?
+  event_id ?
+}
+entity reasons {
+  PK  id
+  code
+  name
+}
+entity decisions {
+  PK  id
+  FK  stop_id
+  FK  user_id
+  action
+  FK  reason_id ?
+  decided_at
+}
+entity audit {
+  PK  id
+  occurred_at
+  actor
+  action
+  status
+  target_id ?
+}
+entity settings {
+  PK  id
+  stop_threshold_seconds
+}
+entity users {
+  PK  id
+  username
+  password_hash
+  role
+  active
+}
+devices --> cells : cell_id
+shifts --> cells : cell_id
+shifts --> orders : order_id
+shifts --> standards : standard_id
+passages --> devices : device_id
+passages --> shifts : shift_id
+stops --> shifts : shift_id
+stops --> reasons : reason_id
+stops --> devices : device_id
+decisions --> stops : stop_id
+decisions --> users : user_id
+decisions --> reasons : reason_id
+@enduml
