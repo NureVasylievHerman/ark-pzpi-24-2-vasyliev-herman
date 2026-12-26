@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Calibri
+left to right direction
+actor "Адміністратор" as A0
+actor "Датчики" as A1
+actor "Оператор" as A2
+actor "Телефон" as A3
+actor "Web API" as A4
+rectangle "IoT-клієнт виробничої комірки" {
+usecase "Налаштувати мережу та параметри" as U0
+usecase "Зберегти, скинути або перезапустити" as U1
+usecase "Виявити прохід і врахувати вібрацію" as U2
+usecase "Зареєструвати можливу зупинку" as U3
+usecase "Запропонувати причину кнопкою" as U4
+usecase "Прочитати ідентифікатор через BLE" as U5
+usecase "Отримати час, зміну та поріг" as U6
+usecase "Передати події або повторити запит" as U7
+}
+A0 -- U0
+A0 -- U1
+A1 -- U2
+A1 -- U3
+A2 -- U4
+A3 -- U5
+A4 -- U6
+A4 -- U7
+@enduml
